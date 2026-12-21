@@ -9,13 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="stile.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
   <a class="skip" href="#app">Vai al contenuto</a>
   <div class="bg-glow" aria-hidden="true"></div>
 
-  <!-- NAVBAR: i link vengono generati da logica.js -->
+  <!-- NAVBAR: i link vengono generati da src/app.js -->
   <header class="nav" id="nav">
     <a href="#home" class="brand" aria-label="Home">&lt;/&gt; <span id="brandName"></span></a>
     <button class="burger" id="burger" aria-label="Apri menu" aria-expanded="false" aria-controls="navLinks" type="button">☰</button>
@@ -41,6 +42,6 @@
 
   <!-- Lucide Icons via CDN (versione fissata) -->
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <script src="logica.js"></script>
+  <script src="src/app.js"></script>
 </body>
 </html>
