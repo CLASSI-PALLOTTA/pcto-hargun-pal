@@ -1,0 +1,32 @@
+:root {
+  /* Colori principali e superfici */
+  --bg: #030712;
+  --navy: #0a192f;
+  --deep: #0f2547;
+  --royal: #1d4ed8;
+  --royal-bright: #2563eb;
+  --cyan: #38bdf8;
+  --cyan-soft: #bae6fd;
+
+  /* Testo e bordi */
+  --txt: #f8fafc;
+  --txt2: #cbd5e1;
+  --glass: rgba(15, 37, 71, 0.45);
+  --line: rgba(56, 189, 248, 0.22);
+  --err-txt: #fda4af;
+  --err-border: #fb7185;
+
+  /* Tipografia */
+  --f-main: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --lh-base: 1.65;
+  --lh-heading: 1.15;
+
+  /* Raggi, dimensioni e z-index */
+  --r: 20px;
+  --container-max: 1180px;
+  --z-bg: -1;
+  --z-nav: 50;
+  --z-lightbox: 100;
+  --z-toast: 120;
+}
