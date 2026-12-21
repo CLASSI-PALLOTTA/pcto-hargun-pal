@@ -333,5 +333,3 @@ Ogni modifica caricata su `main` viene ripubblicata in 1-2 minuti.
 | Modifiche non visibili | Attendere 1-2 minuti, poi **Ctrl+F5** |
 
 ---
-
-[Verbale di riunione n. 01](docs/verbali-di-riunione/verbale-01.md)
