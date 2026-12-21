@@ -2,8 +2,6 @@
 
 Portfolio personale di una studentessa del 5° anno di Informatica (IIS Marconi Pieralisi, Jesi): esperienze PCTO ed Erasmus, progetti, attività extra, hobby, CV e contatti.
 
-**Sito online:** `https://st11237-code.github.io/NOME-REPOSITORY/`
-
 ## Indice
 
 1. [Il progetto](#1-il-progetto)
@@ -53,31 +51,40 @@ Icone e font arrivano da internet. Se non sono raggiungibili, il sito funziona m
 
 ## 2. Struttura di file e cartelle
 
-```
+```text
 .
-|-- index.html               # struttura fissa della pagina
-|-- stile.css                # colori, font, layout, responsive, stampa
-|-- logica.js                # contenuti e funzionamento del sito
-|-- CV_Hargun_Pal_IT.pdf     # curriculum scaricabile
-|-- .nojekyll                # file vuoto: GitHub Pages pubblica i file così come sono
-|-- README.md                # documentazione del progetto
-|-- img/                     # foto e logo
-`-- docs/
-    `-- verbali-di-riunione/
-        `-- verbale-01.md
+├── assets/
+│   └── CV_Hargun_Pal_IT.pdf     # curriculum scaricabile
+├── css/
+│   ├── variables.css            # colori, font, raggi, spaziature
+│   └── layout.css               # struttura, griglie, componenti, responsive, stampa
+├── data/
+│   └── catalogo.json            # dati strutturati di schede e sezioni
+├── docs/
+│   └── verbali-di-riunione/
+│       └── verbale-01.md        # documentazione delle riunioni
+├── img/
+│   ├── erasmus/                 # foto esperienza Erasmus
+│   ├── hobby/                   # foto hobby
+│   ├── pcto/                    # foto e logo PCTO
+│   └── progetti/                # foto progetti e attività extra
+├── src/
+│   └── app.js                   # logica e funzionamento del sito
+├── index.html                   # struttura fissa della pagina
+└── README.md                    # documentazione del progetto
 ```
 
 ## 3. Immagini
 
-Tutte le immagini stanno nella cartella `img/`, accanto a `index.html`.
+Tutte le immagini stanno nella cartella `img/`.
 
 | Scheda | Copertina (`cover`) | Altre foto (`galleria`) |
 |---|---|---|
-| PCTO Bimind | `img/logo_bimind.jpg` | nessuna |
-| Erasmus a Dublino | `img/dublin.jpg` | `trinity.jpg`, `howth.jpg`, `temple_bar.jpg` |
-| Armonie Digitali | `img/musica.jpg` | nessuna |
-| FAI Villa Fontedamo | `img/villa_fontedamo.jpg` | `villa_2.jpeg`, `villa_3.jpeg` |
-| Violino | `img/violino.jpg` | nessuna |
+| PCTO Bimind | `img/pcto/logo_bimind.jpg` | nessuna |
+| Erasmus a Dublino | `img/erasmus/dublin.jpg` | `trinity.jpg`, `howth.jpg`, `temple_bar.jpg` |
+| Armonie Digitali | `img/progetti/musica.jpg` | nessuna |
+| FAI Villa Fontedamo | `img/progetti/villa_fontedamo.jpg` | `villa_2.jpeg`, `villa_3.jpeg` |
+| Violino | `img/hobby/violino.jpg` | nessuna |
 
 La copertina compare nelle card, in alto nel dettaglio e come prima foto della galleria. La Home riusa le copertine. Se una foto non si carica, al suo posto appare un riquadro sfumato blu.
 
@@ -283,7 +290,7 @@ Se il repository esiste già (template del professore), caricare i file lì. Alt
 **Con Git**, su un repository esistente:
 
 ```bash
-git clone https://github.com/st11237-code/NOME-REPOSITORY.git
+git clone https://classi-pallotta.github.io/pcto-hargun-pal/
 cd NOME-REPOSITORY
 # copiare qui i file del progetto
 git add .
@@ -298,7 +305,7 @@ git init
 git add .
 git commit -m "Primo commit: portfolio"
 git branch -M main
-git remote add origin https://github.com/st11237-code/NOME-REPOSITORY.git
+git remote add origin https://classi-pallotta.github.io/pcto-hargun-pal/
 git push -u origin main
 ```
 
@@ -333,3 +340,5 @@ Ogni modifica caricata su `main` viene ripubblicata in 1-2 minuti.
 | Modifiche non visibili | Attendere 1-2 minuti, poi **Ctrl+F5** |
 
 ---
+
+[Verbale di riunione n. 01](docs/verbali-di-riunione/verbale-01.md)
