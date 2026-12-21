@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio · Studentessa di Informatica</title>
+  <meta name="description" content="Portfolio personale di una studentessa del 5° anno di Informatica: esperienze, progetti, CV e contatti.">
+  <!-- Font: Plus Jakarta Sans (testi) + JetBrains Mono (dettagli tecnici) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <a class="skip" href="#app">Vai al contenuto</a>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- NAVBAR: i link vengono generati da logica.js -->
+  <header class="nav" id="nav">
+    <a href="#home" class="brand" aria-label="Home">&lt;/&gt; <span id="brandName"></span></a>
+    <button class="burger" id="burger" aria-label="Apri menu" aria-expanded="false" aria-controls="navLinks" type="button">☰</button>
+    <nav id="navLinks" aria-label="Principale"></nav>
+  </header>
+
+  <!-- Qui la SPA monta la pagina corrente -->
+  <main id="app" tabindex="-1"></main>
+  <noscript><p style="padding:2rem;color:#f8fafc">Per visualizzare questo portfolio serve JavaScript.</p></noscript>
+
+  <footer class="footer"><span id="footTxt"></span></footer>
+
+  <!-- Lightbox galleria -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Immagine ingrandita">
+    <button class="lb-close" id="lbClose" aria-label="Chiudi">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Precedente">‹</button>
+    <img id="lbImg" alt="">
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Successiva">›</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lucide Icons via CDN (versione fissata) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="logica.js"></script>
+</body>
+</html>
