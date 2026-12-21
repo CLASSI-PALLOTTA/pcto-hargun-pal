@@ -1,130 +1,14 @@
 /* ==========================================================
-   LOGICA.JS — SPA in Vanilla JS
-   1) DATI (tutto il contenuto da personalizzare è qui)
-   2) Utility  3) Pagine  4) Router  5) Interazioni
+   APP.JS — SPA in Vanilla JS
+   1) DATI (caricati da data/catalogo.json)  2) Utility
+   3) Pagine  4) Router  5) Interazioni  6) Avvio
+   Per modificare testi, schede e immagini NON serve toccare
+   questo file: basta editare data/catalogo.json
    ========================================================== */
 
 /* ---------- 1) DATI ---------- */
-
-const DATA = {
-  nome: "Hargun Pal",
-  ruolo: "Studentessa del 5° anno di Informatica",
-  email: "st11237@iismarconipieralisi.it",    
-  github: "https://github.com/st11237-code",   
-
-  // ---- SEZIONI DEL MENU ----
-  menu: [
-    ["home", "Home"], ["chi-sono", "Chi sono & CV"], ["pcto", "PCTO"],
-    ["erasmus", "Erasmus"], ["progetti", "Progetti & Extra"], ["hobby", "Hobby"], ["contatti", "Contatti"]
-  ],
-
-  // ---- SCHEDE (ognuna ha una pagina di dettaglio) ----
-  items: {
-    "pcto-bimind": {
-      sezione: "pcto", cat: "pcto", titolo: "PCTO in Bimind", sotto: "Helpdesk · Software sanitario · Italia",
-      cover: "img/logo_bimind.jpg",
-      galleria: [],
-      tag: ["Helpdesk", "Software sanitario", "Problem solving", "Team"],
-      intro: "Il mio percorso per le competenze trasversali e l'orientamento si è svolto in Bimind, azienda che sviluppa e gestisce software per la sanità. Sono stata inserita nel reparto Helpdesk.",
-      blocchi: [
-        ["L'azienda", "Bimind è una realtà italiana che progetta software gestionali per strutture sanitarie. Il suo core business è fornire strumenti digitali affidabili a chi lavora ogni giorno con dati delicati e tempi stretti."],
-        ["Le mie mansioni nell'helpdesk", "Ho affiancato il team nella gestione dei ticket di assistenza: lettura e classificazione delle richieste, prime verifiche sui problemi segnalati dagli utenti, ricerca di soluzioni nella documentazione interna e aggiornamento dello stato delle segnalazioni."],
-        ["Dalla scuola al lavoro", "Ho ritrovato concetti studiati in classe: basi di dati, ragionamento logico per isolare un errore, reti e gestione dei sistemi. Vederli applicati a un caso reale ha dato loro un senso nuovo."],
-        ["Confronto con il tutor", "Il tutor aziendale mi ha seguita con incontri periodici: mi ha spiegato come si priorizza una richiesta, come si comunica con un utente non tecnico e come si documenta una soluzione perché sia utile al resto del team."]
-      ],
-      punti: ["Gestione ticket e priorità", "Comunicazione chiara con utenti non tecnici", "Uso di strumenti di assistenza e documentazione", "Lavoro in team e rispetto delle scadenze"],
-      imparato: {
-        titolo: "Cosa ho imparato e cosa mi ha lasciato",
-        testo: "Ho capito che dietro a ogni software c'è una persona che ha bisogno di aiuto, e che saper ascoltare è tecnica quanto saper programmare. Ho imparato a mantenere la calma sotto pressione, a spiegare in modo semplice e a chiedere aiuto al momento giusto. Mi ha lasciato la voglia di lavorare in un ambito in cui la tecnologia ha un impatto concreto sulle persone."
-      }
-    },
-    "erasmus-dublino": {
-      sezione: "erasmus", cat: "erasmus", titolo: "Erasmus a Dublino", sotto: "Addetta alle vendite · Irlanda",
-      cover: "img/dublin.jpg",
-      galleria: ["img/trinity.jpg", "img/howth.jpg", "img/temple_bar.jpg"],
-      tag: ["Inglese B2", "Retail", "Autonomia", "Esperienza internazionale"],
-      intro: "Ho trascorso il periodo Erasmus a Dublino, lavorando come addetta alle vendite in un negozio. Per la prima volta ho vissuto e lavorato in un contesto interamente in lingua inglese.",
-      blocchi: [
-        ["L'esperienza", "Un tirocinio all'estero in un negozio nel centro città, a contatto diretto con clienti locali e turisti, in un ambiente dinamico e multiculturale."],
-        ["Le attività quotidiane", "Accoglienza e assistenza ai clienti, consigli sui prodotti, riordino e allestimento degli scaffali, uso della cassa, gestione dei resi e collaborazione con i colleghi per i turni."],
-        ["La città", "Dublino mi ha insegnato a orientarmi in un posto nuovo, a organizzare il mio tempo tra lavoro e vita quotidiana e a confrontarmi con abitudini diverse dalle mie."]
-      ],
-      punti: ["Inglese B2 usato ogni giorno", "Relazione con il pubblico", "Gestione autonoma di tempi e spostamenti", "Adattamento a un contesto multiculturale"],
-      imparato: {
-        titolo: "Cosa ho imparato e cosa mi ha lasciato",
-        testo: "Ho usato l'inglese B2 in situazioni vere, non da esercizio: capire accenti diversi, rispondere in fretta, risolvere un malinteso con un cliente. Ho imparato a essere autonoma, a gestire un'attività anche quando non è la mia preferita e a relazionarmi con persone molto diverse. Mi ha lasciato più sicurezza e la certezza di voler lavorare in un contesto internazionale."
-      }
-    },
-    "armonie-digitali": {
-      sezione: "progetti", cat: "corso", titolo: "Corso “Armonie Digitali”", sotto: "Progetti / Corsi · Tecnologia e creatività",
-      cover: "img/musica.jpg",
-      galleria: [],
-      tag: ["Programmazione creativa", "Suono digitale", "Design", "Corso"],
-      intro: "Un corso che unisce informatica e creatività, esplorando il rapporto tra codice, suono e immagine.",
-      blocchi: [
-        ["Cosa prevedeva il corso", "Lezioni e laboratori su come la tecnologia può generare e trasformare suoni e visualizzazioni, con un approccio pratico e creativo."],
-        ["Cosa ho seguito", "Ho seguito gli incontri e realizzato un piccolo progetto in cui ho collegato un'idea musicale a una resa visiva, scrivendo codice e provando diverse soluzioni fino al risultato finale."]
-      ],
-      punti: ["Collegamento tra musica e informatica", "Sperimentazione e prove ripetute", "Presentazione del lavoro svolto"],
-      imparato: {
-        titolo: "Cosa ho imparato e cosa mi ha lasciato",
-        testo: "Ho scoperto che la programmazione può essere un linguaggio espressivo, non solo uno strumento tecnico. Mi ha insegnato a sperimentare senza paura di sbagliare e a unire due passioni: la musica e l'informatica."
-      }
-    },
-    "fai-fontedamo": {
-      sezione: "progetti", cat: "extra", titolo: "Giornate FAI · Villa Fontedamo", sotto: "Attività extra · Cicerone",
-      cover: "img/villa_fontedamo.jpg",
-      galleria: ["img/villa_2.jpeg", "img/villa_3.jpeg"],
-      tag: ["Cicerone", "Public speaking", "Storia dell'arte", "FAI"],
-      intro: "Durante le Giornate FAI ho fatto da cicerone a Villa Fontedamo, accogliendo i visitatori e raccontando la storia e l'arte del luogo.",
-      blocchi: [
-        ["Il ruolo", "Accoglienza dei gruppi, spiegazione storico-artistica degli ambienti e risposta alle domande del pubblico, di età e interessi molto diversi."],
-        ["La preparazione", "Studio di materiali storici e artistici sulla villa, stesura di un percorso di visita, prove di esposizione con i compagni e confronto con i referenti FAI."],
-        ["Impressioni e criticità", "Molto positivi il contatto con le persone e la curiosità dei visitatori. Una criticità è stata gestire l'emozione nei primi gruppi e rispettare i tempi con molti visitatori: ho risolto con una scaletta più chiara e frasi più brevi."]
-      ],
-      punti: ["Esposizione orale davanti a un pubblico", "Sintesi di contenuti complessi", "Accoglienza e gestione dei gruppi", "Valorizzazione del patrimonio culturale"],
-      imparato: {
-        titolo: "Cosa ho imparato e cosa mi ha lasciato",
-        testo: "Ho imparato a studiare un argomento a fondo e a renderlo comprensibile, adattando il linguaggio a chi ascolta. Parlare in pubblico è diventato più naturale. Mi ha lasciato il valore della cultura condivisa e più fiducia nelle mie capacità comunicative."
-      }
-    },
-    "violino": {
-      sezione: "hobby", cat: "hobby", titolo: "Il violino", sotto: "Hobby · Studio e costanza",
-      cover: "img/violino.jpg",
-      galleria: [],
-      tag: ["Musica", "Disciplina", "Ascolto", "Espressività"],
-      intro: "Ho suonato il violino per diversi anni: è stata la mia attività personale più importante e il mio modo di staccare dallo schermo.",
-      blocchi: [
-        ["La passione", "Il violino richiedeva studio quotidiano, pazienza e orecchio. Ogni brano parte da pochi minuti di esercizio e arriva, con il tempo, a un risultato che si può condividere."],
-        ["Costanza e studio", "Scale, esercizi tecnici e repertorio, con obiettivi settimanali. Il progresso è lento e si vede solo se si è costanti."]
-      ],
-      punti: ["Studio regolare e obiettivi a breve termine", "Ascolto di sé e degli altri", "Esibizioni davanti a un pubblico", "Cura del dettaglio"],
-      imparato: {
-        titolo: "Cosa mi ha lasciato e come si collega al mio percorso",
-        testo: "Disciplina: studiare ogni giorno è come fare debug, si migliora correggendo piccoli errori. Ascolto: nella musica d'insieme e nel lavoro di team ci si accorda con gli altri. Espressività: ogni brano ha un'interpretazione, come ogni soluzione tecnica ha il suo stile. Emozione: suonare davanti a un pubblico mi ha insegnato a gestire l'ansia, utile anche per l'esposizione orale dell'esame."
-      }
-    }
-  },
-
-  // ---- CHI SONO & CV ----
-  chiSono: [
-    "Sono una studentessa del 5° anno di Informatica, appassionata di tecnologia e di risoluzione dei problemi. In questi cinque anni ho costruito basi solide in sviluppo web, logica di programmazione, gestione di sistemi e dati e lavoro in team.",
-    "Guardo al futuro con chiarezza: voglio proseguire gli studi all'università e costruire un percorso professionale che valorizzi quanto ho imparato, per arrivare a un lavoro che mi soddisfi e mi appassioni davvero."
-  ],
-  inglese: "Certificazione di Inglese · livello B2",
-  formazione: [
-    ["2022 – oggi", "Diploma in Informatica (5° anno)", "Istituto Tecnico · Indirizzo Informatica e Telecomunicazioni"],
-    ["2024", "Certificazione Inglese B2", "Cambridge"]
-  ],
-  esperienze: [
-    ["PCTO", "Bimind – Helpdesk", "Assistenza utenti su software sanitario"],
-    ["Erasmus", "Dublino – Addetta alle vendite", "Relazione con il pubblico in lingua inglese"],
-    ["Volontariato", "FAI – Cicerone a Villa Fontedamo", "Visite guidate storico-artistiche"]
-  ],
-  competenze: [["HTML / CSS", 90], ["JavaScript", 75], ["Basi di dati / SQL", 75], ["Programmazione (logica)", 80], ["Reti e sistemi", 70], ["Git", 65]],
-  trasversali: ["Problem solving", "Lavoro in team", "Comunicazione", "Autonomia", "Gestione del tempo", "Public speaking"],
-  lingue: [["Italiano", "Madrelingua"], ["Inglese", "B2 certificato"]]
-};
+// Il contenuto del sito sta in data/catalogo.json (percorsi relativi a index.html)
+let DATA = null;
 
 /* ---------- 2) UTILITY ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -189,7 +73,7 @@ const pages = {
         </div>
       </div>
       <div class="cv-head"><h2>Curriculum Vitae</h2>
-        <a class="btn primary noprint" href="CV_Hargun_Pal_IT.pdf" target="_blank" rel="noopener">${ico("eye")} Visualizza CV</a></div>
+        <a class="btn primary noprint" href="${d.cv}" target="_blank" rel="noopener">${ico("eye")} Visualizza CV</a></div>
       <div id="cv">
         <p class="mono" style="margin-bottom:1rem">${d.nome} · ${d.email}</p>
         <div class="cv-grid">
@@ -290,10 +174,7 @@ function render() {
 }
 
 /* ---------- 5) INTERAZIONI ---------- */
-// Navbar
-$("#brandName").textContent = DATA.nome;
-$("#navLinks").innerHTML = DATA.menu.map(m => `<a href="#${m[0]}" data-r="${m[0]}">${m[1]}</a>`).join("");
-$("#footTxt").textContent = `© ${new Date().getFullYear()} ${DATA.nome} · Portfolio`;
+// Navbar (i link vengono creati da montaNavbar(), vedi 6) AVVIO)
 const burger = $("#burger"), navEl = $("#navLinks");
 function setMenu(open) {
   navEl.classList.toggle("open", open);
@@ -407,5 +288,25 @@ document.addEventListener("submit", e => {
   toast("Messaggio pronto: invialo dal tuo programma di posta");
 });
 
-window.addEventListener("hashchange", render);
-render();
+
+/* ---------- 6) AVVIO ---------- */
+function montaNavbar() {
+  $("#brandName").textContent = DATA.nome;
+  $("#navLinks").innerHTML = DATA.menu.map(m => `<a href="#${m[0]}" data-r="${m[0]}">${m[1]}</a>`).join("");
+  $("#footTxt").textContent = `© ${new Date().getFullYear()} ${DATA.nome} · Portfolio`;
+}
+
+fetch("data/catalogo.json")
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(d => {
+    DATA = d;
+    montaNavbar();
+    window.addEventListener("hashchange", render);
+    render();
+  })
+  .catch(err => {
+    console.error(err);
+    app.innerHTML = `<div class="page"><h1>Contenuti non disponibili</h1>
+      <p class="lead" style="margin-top:1rem">Non riesco a caricare <code>data/catalogo.json</code>.
+      Se stai aprendo index.html con doppio clic, usa un server locale (ad esempio l'estensione Live Server di VS Code) oppure il link GitHub Pages.</p></div>`;
+  });
